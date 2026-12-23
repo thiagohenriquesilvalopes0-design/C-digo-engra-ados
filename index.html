@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treino Amanhã</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #fcfcfc;
+      font-family: system-ui, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 { font-size: 2rem; margin-bottom: 24px; }
+    .botoes { display: flex; gap: 16px; }
+    button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #Peito { background: #9fb1a4; color: #000000; }
+    #Perna {
+      background: #000000;
+      color: #bb79a0;
+      position: relative;
+      transition: left 0.1s, top 0.1s;
+    }
+    #msg { margin-top: 24px; font-size: 1.2rem; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <h1> Amanhã é treino de quê ? </h1>
+  <div class="botoes">
+    <button id="Peito">Peito</button>
+    <button id="Perna">Perna</button>
+  </div>
+  <div id="msg"></div>
+
+  <script>
+    const Perna= document.getElementById("Perna");
+    const Peito = document.getElementById("Peito");
+    const msg = document.getElementById("msg");
+
+     Perna.addEventListener("mouseenter", () => {
+      Perna.style.position = "absolute";
+      const maxX = window.innerWidth - Perna.offsetWidth - 20;
+      const maxY = window.innerHeight - Perna.offsetHeight - 20;
+      Perna.style.left = Math.random() * maxX + "px";
+      Perna.style.top = Math.random() * maxY + "px";
+    });
+
+     Peito.addEventListener("click", () => {
+      msg.textContent = "Ai você demostrou a essência";
+    });
+
+
+  </script>
+</body>
+</html>
